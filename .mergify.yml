@@ -121,7 +121,7 @@ pull_request_rules:
       v1 minimal body check — PR description must contain some content.
       Mergify's `body` strips comments, so this catches blank/near-blank
       descriptions only; template-structure + checkbox matching is v2.
-      The threshold (80) sits below the smallest comment-stripped template
+      The threshold (70) sits below the smallest comment-stripped template
       baseline (vyos-documentation, ~239) measured in Phase 0.
     conditions:
       - '-closed'
@@ -129,7 +129,7 @@ pull_request_rules:
       - '-author~=\[bot\]$'
       - 'author!=copilot-swe-agent'
       - 'author!=vyosbot'
-      - '#body < 80'
+      - '#body < 70'
     actions:
       label:
         toggle:
